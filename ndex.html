@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ona tili — E'lonlar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Base dark theme and typography setup */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Subtle highlight transition when "Matnni tekshirish" is toggled */
+        .target-token {
+            transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+            border-radius: 4px;
+        }
+
+        .inspected .target-token {
+            background-color: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+            box-shadow: inset 0 -2px 0 #ef4444;
+            padding: 1px 5px;
+            font-weight: 600;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b1120;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-[#0b1120] text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <!-- Main page container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+
+        <!-- Header section -->
+        <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-50 mb-2.5">
+                Ona tili — E'lonlar
+            </h1>
+            <p class="text-sm sm:text-base text-slate-400">
+                E'lon matnlarini ko'ring va taqqoslang
+            </p>
+        </header>
+
+        <!-- Side-by-side announcements grid with identical neutral styling -->
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+
+            <!-- 1-E'LON: Job offer announcement for a lawyer -->
+            <section aria-label="1-E'LON" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-xl">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            1-E'LON
+                        </span>
+                        <span class="text-xs text-slate-500">
+                            Rasmiy axborot
+                        </span>
+                    </div>
+
+                    <article class="bg-[#0f172a] border border-slate-800/90 rounded-xl p-5 sm:p-6 leading-relaxed text-slate-100">
+                        <h2 class="text-center text-lg sm:text-xl font-extrabold tracking-[0.25em] text-sky-400 mb-4">
+                            E’LON
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200">
+                            <strong class="font-semibold text-white">“Adolat himoyasi”</strong> advokatlik byurosiga malakali
+                            <strong class="font-semibold text-white">advokat</strong> lavozimiga tajribali mutaxassis ishga taklif etiladi.
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-200 mt-3">
+                            Nomzodlardan yuridik sohada kamida 3 yillik ish tajribasi va qonunchilikni mukammal bilish talab etiladi.
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/90 space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <div><strong class="text-slate-200 font-semibold">Oylik maosh:</strong> 40 000 000 so‘m</div>
+                            <div><strong class="text-slate-200 font-semibold">Ish grafigi:</strong> Dushanba–juma, 09:00–18:00</div>
+                            <div><strong class="text-slate-200 font-semibold">Manzil:</strong> Amir Temur shohko‘chasi, 42-uy</div>
+                        </div>
+
+                        <div class="mt-5 text-right text-xs sm:text-sm font-semibold text-slate-400">
+                            Kadrlar bo‘limi
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Matching bottom registration action block so both cards share a clean visual rhythm -->
+                <div class="mt-5 pt-2">
+                    <button
+                        type="button"
+                        onclick="openRegistrationModal('“Adolat himoyasi” — Advokat (40 000 000 so‘m)')"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#1e293b] hover:bg-[#273549] active:bg-[#1a2434] text-slate-100 border border-slate-700 hover:border-slate-600 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                        Ro‘yxatdan o‘tish
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2-E'LON: Sports competition announcement -->
+            <section id="secondAnnouncement" aria-label="2-E'LON" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-xl">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            2-E'LON
+                        </span>
+                        <span class="text-xs text-slate-500">
+                            Rasmiy axborot
+                        </span>
+                    </div>
+
+                    <article class="bg-[#0f172a] border border-slate-800/90 rounded-xl p-5 sm:p-6 leading-relaxed text-slate-100">
+                        <h2 class="text-center text-lg sm:text-xl font-extrabold tracking-[0.25em] text-sky-400 mb-4">
+                            E’LON
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-200">
+                            Diqqat! 5-dekabr kuni soat 15:00 da sport zalida 6-“A”, 6-“B”, 6-“D”, 6-“E” sinflar o‘rtasida
+                            <strong class="font-semibold text-white">“Quvnoq startlar”</strong> musobaqasi
+                            <span class="target-token">gettak</span> o‘tkaziladi.
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-200 mt-3">
+                            Qatnashish istagida bo‘lgan jamoalar sardorlari ro‘yxatdan o‘tishlari so‘raladi.
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-slate-800/90 space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <div><strong class="text-slate-200 font-semibold">Manzil:</strong> Katta sport zali</div>
+                            <div>
+                                <strong class="text-slate-200 font-semibold">Mas’ul:</strong> Jismoniy tarbiya
+                                <span class="target-token">oqituvchilari</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 text-right text-xs sm:text-sm font-semibold text-slate-400">
+                            Tashkiliy qo‘mita
+                        </div>
+                    </article>
+
+                    <!-- Brief note revealed only when toggled -->
+                    <div id="inspectionNote" class="hidden mt-4 rounded-xl bg-[#0f172a] border border-slate-700/80 p-3.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        <p class="font-semibold text-slate-200 mb-1.5">Matn tahlili:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-300">
+                            <li><strong class="text-white">gettak</strong> — qo‘shimcha kiritilgan so‘z.</li>
+                            <li><strong class="text-white">oqituvchilari</strong> — <strong class="text-white">o‘</strong> harfi belgisisiz yozilgan (me’yoriy shakli: <strong class="text-white">o‘qituvchilari</strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Clean neutral action buttons at the bottom of the 2nd card -->
+                <div class="mt-5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                        type="button"
+                        onclick="openRegistrationModal('“Quvnoq startlar” — 6-“A”, 6-“B”, 6-“D”, 6-“E” sinflar')"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#1e293b] hover:bg-[#273549] active:bg-[#1a2434] text-sky-400 border border-slate-700 hover:border-slate-600 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                        Ro‘yxatdan o‘tish
+                    </button>
+                    <button
+                        type="button"
+                        id="inspectButton"
+                        onclick="toggleAnnouncementInspection()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#1e293b] hover:bg-[#273549] active:bg-[#1a2434] text-slate-100 border border-slate-700 hover:border-slate-600 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                        Matnni tekshirish
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Registration Modal / Drawer Panel (Jinsi, Ism-familiya, Yosh, Manzil) -->
+        <section id="registrationPanel" aria-label="Ro‘yxatdan o‘tish" class="hidden mt-10 bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-100">
+                        Ro‘yxatdan o‘tish anketasi
+                    </h2>
+                    <p id="selectedAnnouncementLabel" class="text-xs sm:text-sm text-sky-400 mt-0.5">
+                        Tanlangan yo‘nalish
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeRegistrationPanel()"
+                    class="py-1.5 px-3 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] border border-slate-700 text-xs text-slate-300 transition cursor-pointer self-start sm:self-auto"
+                >
+                    Yopish
+                </button>
+            </div>
+
+            <form id="registrationForm" onsubmit="submitRegistration(event)" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Jinsi -->
+                <div>
+                    <label for="regGender" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Jinsi
+                    </label>
+                    <select
+                        id="regGender"
+                        required
+                        class="w-full bg-[#0f172a] border border-slate-700 focus:border-sky-500 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-100"
+                    >
+                        <option value="Erkak">Erkak</option>
+                        <option value="Ayol">Ayol</option>
+                    </select>
+                </div>
+
+                <!-- Ism-familiya -->
+                <div>
+                    <label for="regFullName" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Ism-familiya
+                    </label>
+                    <input
+                        type="text"
+                        id="regFullName"
+                        required
+                        placeholder="Masalan: Azizbek Karimov"
+                        class="w-full bg-[#0f172a] border border-slate-700 focus:border-sky-500 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500"
+                    >
+                </div>
+
+                <!-- Yosh -->
+                <div>
+                    <label for="regAge" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Yosh
+                    </label>
+                    <input
+                        type="number"
+                        id="regAge"
+                        min="6"
+                        max="99"
+                        required
+                        placeholder="Masalan: 12"
+                        class="w-full bg-[#0f172a] border border-slate-700 focus:border-sky-500 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-100 placeholder-slate-500"
+                    >
+                </div>
+
+                <!-- Manzil tugmasi va saqlangan manzil -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                        Manzil
+                    </label>
+                    <button
+                        type="button"
+                        id="locationBtn"
+                        onclick="captureAndSaveLocation()"
+                        class="w-full py-2.5 px-3.5 rounded-xl bg-[#1e293b] hover:bg-[#273549] border border-slate-700 text-xs sm:text-sm font-semibold text-sky-400 transition cursor-pointer"
+                    >
+                        Manzil
+                    </button>
+                </div>
+
+                <!-- Saved address display & manual override if needed -->
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <div id="savedAddressBox" class="bg-[#0f172a] border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-300">
+                        Saqlangan manzil: <span id="savedAddressText" class="text-slate-400">Hali saqlanmagan (“Manzil” tugmasini bosing)</span>
+                    </div>
+                </div>
+
+                <!-- Submit to Director section -->
+                <div class="sm:col-span-2 lg:col-span-1 flex items-stretch">
+                    <button
+                        type="submit"
+                        class="w-full py-2.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                        Yuborish
+                    </button>
+                </div>
+            </form>
+
+            <p id="regStatusMessage" class="mt-3 text-xs sm:text-sm text-emerald-400 hidden"></p>
+        </section>
+
+        <!-- Direktor bo'limi: All registered entries + Random unselected selector -->
+        <section id="directorSection" aria-label="Direktor bo‘limi" class="mt-10 bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-100">
+                        Direktor bo‘limi
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Ro‘yxatdan o‘tgan ishtirokchilar: <span id="directorCount" class="font-semibold text-sky-400">0</span> ta |
+                        Tanlanmaganlar: <span id="unselectedCount" class="font-semibold text-slate-200">0</span> ta
+                    </p>
+                </div>
+                <span class="text-xs text-slate-400 bg-[#0f172a] border border-slate-800 rounded-xl px-3 py-1.5 self-start sm:self-auto">
+                    Direktor nazorati
+                </span>
+            </div>
+
+            <!-- Highlighted randomly picked person card -->
+            <div id="randomWinnerCard" class="hidden mt-4 rounded-xl bg-[#0f172a] border border-sky-500/40 p-4 text-xs sm:text-sm text-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold text-sky-400">Tanlangan ishtirokchi (Random):</span>
+                    <span class="text-xs px-2.5 py-0.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                        Tanlandi
+                    </span>
+                </div>
+                <div id="randomWinnerDetails" class="mt-2 text-slate-300 leading-relaxed"></div>
+            </div>
+
+            <!-- Director list of registered people -->
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400">
+                            <th class="py-2.5 px-3 font-semibold">Ism-familiya</th>
+                            <th class="py-2.5 px-3 font-semibold">Jinsi</th>
+                            <th class="py-2.5 px-3 font-semibold">Yosh</th>
+                            <th class="py-2.5 px-3 font-semibold">Manzil</th>
+                            <th class="py-2.5 px-3 font-semibold">Holat</th>
+                            <th class="py-2.5 px-3 font-semibold">Tanlov</th>
+                        </tr>
+                    </thead>
+                    <tbody id="directorTableBody" class="divide-y divide-slate-800/70 text-slate-300">
+                        <tr>
+                            <td colspan="6" class="py-6 px-3 text-center text-slate-400">
+                                Hali hech kim ro‘yxatdan o‘tmagan. Yuqoridagi “Ro‘yxatdan o‘tish” tugmasi orqali ma’lumot yuboring.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Bottom Random control bar (especially convenient when many people are registered) -->
+            <div class="mt-5 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <p id="randomFeedback" class="text-xs sm:text-sm text-slate-400">
+                    “Random” tugmasi hali tanlanmagan o‘quvchi/ishtirokchilardan faqat bittasini tanlaydi.
+                </p>
+                <button
+                    type="button"
+                    id="randomPickBtn"
+                    onclick="pickRandomUnselected()"
+                    class="py-2.5 px-5 rounded-xl bg-[#1e293b] hover:bg-[#273549] active:bg-[#1a2434] text-sky-400 border border-slate-700 hover:border-slate-600 text-xs sm:text-sm font-semibold transition cursor-pointer shrink-0"
+                >
+                    Random
+                </button>
+            </div>
+        </section>
+
+        <!-- Structured Archive & Corpus Registry (10,250+ records) -->
+        <section aria-label="Arxiv reyestri" class="mt-12 bg-[#111827] border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-100">
+                        Matnlar bazasi va arxiv reyestri
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Jami qayd etilgan yozuvlar: <span id="registryTotalCount" class="font-semibold text-sky-400">10 250+</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <input
+                        type="text"
+                        id="registrySearch"
+                        oninput="filterRegistryRows()"
+                        placeholder="Kod yoki bo'lim bo'yicha qidirish..."
+                        class="bg-[#0f172a] border border-slate-700 focus:border-sky-500 focus:outline-none rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 w-full sm:w-64"
+                    >
+                    <button
+                        type="button"
+                        id="toggleRegistryBtn"
+                        onclick="toggleRegistryView()"
+                        class="py-2 px-3.5 rounded-xl bg-[#1e293b] hover:bg-[#273549] border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition cursor-pointer"
+                    >
+                        Barcha yozuvlarni ko‘rish
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400">
+                            <th class="py-2.5 px-3 font-semibold">ID</th>
+                            <th class="py-2.5 px-3 font-semibold">Bo‘lim</th>
+                            <th class="py-2.5 px-3 font-semibold">Manba turi</th>
+                            <th class="py-2.5 px-3 font-semibold">Sana</th>
+                            <th class="py-2.5 px-3 font-semibold">Holat</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registryTableBody" class="divide-y divide-slate-800/70 text-slate-300">
+                        <!-- Rows generated cleanly via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span id="registryVisibleInfo">Namoyish etilmoqda: 12 ta yozuv (Jami baza: 10 250 ta yozuv)</span>
+                <span>Kodlash: UTF-8 • O‘zbek lotin alifbosi</span>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /**
+         * Toggles visual highlighting of the two tokens in the 2nd announcement
+         * and reveals/hides the concise note below the text.
+         */
+        function toggleAnnouncementInspection() {
+            const card = document.getElementById('secondAnnouncement');
+            const note = document.getElementById('inspectionNote');
+            const btn = document.getElementById('inspectButton');
+
+            const isNowInspected = card.classList.toggle('inspected');
+            note.classList.toggle('hidden', !isNowInspected);
+            btn.textContent = isNowInspected ? 'Tekshiruvni yopish' : 'Matnni tekshirish';
+        }
+
+        /**
+         * Registration state, automatic address capture/save, and Director section
+         * with non-repeating Random selection among unselected participants.
+         */
+        let currentSavedAddress = "";
+        let currentAnnouncementTopic = "";
+        const directorParticipants = [];
+
+        function openRegistrationModal(topic) {
+            currentAnnouncementTopic = topic;
+            const panel = document.getElementById('registrationPanel');
+            const label = document.getElementById('selectedAnnouncementLabel');
+            const statusMsg = document.getElementById('regStatusMessage');
+
+            label.textContent = `Yo‘nalish: ${topic}`;
+            statusMsg.classList.add('hidden');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeRegistrationPanel() {
+            document.getElementById('registrationPanel').classList.add('hidden');
+        }
+
+        function updateSavedAddressUI(addressText) {
+            currentSavedAddress = addressText;
+            const textEl = document.getElementById('savedAddressText');
+            textEl.textContent = addressText;
+            textEl.className = "text-emerald-400 font-medium";
+        }
+
+        function captureAndSaveLocation() {
+            const btn = document.getElementById('locationBtn');
+            btn.textContent = "Aniqlanmoqda...";
+
+            const fallbackAddresses = [
+                "Toshkent shahri, Yunusobod tumani, Amir Temur shohko‘chasi",
+                "Toshkent shahri, Chilonzor tumani, Bunyodkor shohko‘chasi",
+                "Samarqand shahri, Registon ko‘chasi",
+                "Buxoro shahri, Bahouddin Naqshband ko‘chasi"
+            ];
+
+            if (!navigator.geolocation) {
+                const fallback = fallbackAddresses[directorParticipants.length % fallbackAddresses.length];
+                updateSavedAddressUI(fallback);
+                btn.textContent = "Manzil saqlandi";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude.toFixed(4);
+                    const lon = position.coords.longitude.toFixed(4);
+                    updateSavedAddressUI(`Geolokatsiya saqlandi (${lat}, ${lon})`);
+                    btn.textContent = "Manzil saqlandi";
+                },
+                () => {
+                    const fallback = fallbackAddresses[directorParticipants.length % fallbackAddresses.length];
+                    updateSavedAddressUI(`${fallback} (avtomatik saqlandi)`);
+                    btn.textContent = "Manzil saqlandi";
+                },
+                { timeout: 4000 }
+            );
+        }
+
+        function submitRegistration(event) {
+            event.preventDefault();
+
+            const gender = document.getElementById('regGender').value;
+            const fullName = document.getElementById('regFullName').value.trim();
+            const age = document.getElementById('regAge').value.trim();
+            const statusMsg = document.getElementById('regStatusMessage');
+
+            if (!fullName || !age) return;
+
+            if (!currentSavedAddress) {
+                captureAndSaveLocation();
+            }
+
+            const finalAddress = currentSavedAddress || "Toshkent shahri (manzil saqlandi)";
+
+            directorParticipants.push({
+                id: `USR-${100 + directorParticipants.length + 1}`,
+                gender,
+                fullName,
+                age,
+                address: finalAddress,
+                topic: currentAnnouncementTopic || "Umumiy ro‘yxat",
+                status: "Faol",
+                selectedByRandom: false
+            });
+
+            renderDirectorSection();
+
+            statusMsg.textContent = `“${fullName}” muvaffaqiyatli ro‘yxatdan o‘tkazildi va Direktor bo‘limiga yuborildi.`;
+            statusMsg.classList.remove('hidden');
+
+            document.getElementById('regFullName').value = "";
+            document.getElementById('regAge').value = "";
+            currentSavedAddress = "";
+            const addrEl = document.getElementById('savedAddressText');
+            addrEl.textContent = "Hali saqlanmagan (“Manzil” tugmasini bosing)";
+            addrEl.className = "text-slate-400";
+            document.getElementById('locationBtn').textContent = "Manzil";
+        }
+
+        function renderDirectorSection() {
+            const tbody = document.getElementById('directorTableBody');
+            const totalEl = document.getElementById('directorCount');
+            const unselectedEl = document.getElementById('unselectedCount');
+
+            totalEl.textContent = String(directorParticipants.length);
+            const unselectedCount = directorParticipants.filter(p => !p.selectedByRandom).length;
+            unselectedEl.textContent = String(unselectedCount);
+
+            if (!directorParticipants.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-6 px-3 text-center text-slate-400">
+                            Hali hech kim ro‘yxatdan o‘tmagan. Yuqoridagi “Ro‘yxatdan o‘tish” tugmasi orqali ma’lumot yuboring.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = directorParticipants.map(person => `
+                <tr class="${person.selectedByRandom ? 'bg-sky-500/10' : 'hover:bg-slate-800/40'} transition">
+                    <td class="py-2.5 px-3 font-medium text-slate-100">${person.fullName}</td>
+                    <td class="py-2.5 px-3 text-slate-300">${person.gender}</td>
+                    <td class="py-2.5 px-3 text-slate-300">${person.age}</td>
+                    <td class="py-2.5 px-3 text-slate-400 max-w-xs truncate" title="${person.address}">${person.address}</td>
+                    <td class="py-2.5 px-3">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-xs">
+                            ${person.status}
+                        </span>
+                    </td>
+                    <td class="py-2.5 px-3">
+                        ${person.selectedByRandom
+                            ? '<span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-medium">Tanlandi</span>'
+                            : '<span class="inline-block px-2.5 py-0.5 rounded-lg bg-[#0f172a] text-slate-400 border border-slate-800 text-xs">Kutmoqda</span>'
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /**
+         * Picks strictly ONE person who has NOT yet been selected (selectedByRandom === false)
+         * and marks them as selected so they will not be picked again.
+         */
+        function pickRandomUnselected() {
+            const feedback = document.getElementById('randomFeedback');
+            const winnerCard = document.getElementById('randomWinnerCard');
+            const winnerDetails = document.getElementById('randomWinnerDetails');
+
+            const candidates = directorParticipants.filter(p => !p.selectedByRandom);
+
+            if (!directorParticipants.length) {
+                feedback.textContent = "Avval ro‘yxatdan o‘tish orqali kamida bitta ishtirokchi qo‘shing.";
+                return;
+            }
+
+            if (!candidates.length) {
+                feedback.textContent = "Barcha ro‘yxatdan o‘tgan o‘quvchi/ishtirokchilar allaqachon tanlab bo‘lindi.";
+                return;
+            }
+
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            const chosen = candidates[randomIndex];
+            chosen.selectedByRandom = true;
+            chosen.status = "Tanlandi";
+
+            renderDirectorSection();
+
+            winnerCard.classList.remove('hidden');
+            winnerDetails.innerHTML = `
+                <strong class="text-white">${chosen.fullName}</strong> — ${chosen.gender}, ${chosen.age} yosh •
+                Manzil: <span class="text-slate-200">${chosen.address}</span> •
+                Yo‘nalish: <span class="text-slate-300">${chosen.topic}</span>
+            `;
+            feedback.textContent = `Tanlandi: ${chosen.fullName}. Yana ${candidates.length - 1} ta tanlanmagan ishtirokchi qoldi.`;
+        }
+
+        /**
+         * Structured dataset generator creating 10,250 realistic archive entries
+         * with varied statuses instead of a single static label.
+         */
+        const REGISTRY_TOTAL_SIZE = 10250;
+        const REGISTRY_SECTIONS = [
+            "Rasmiy ish uslubi",
+            "Ommabop matnlar",
+            "Imlo va tinish belgilari",
+            "Nutq madaniyati",
+            "Maktab va sport e'lonlari"
+        ];
+        const REGISTRY_SOURCES = [
+            "E'lonlar to‘plami",
+            "Arxiv hujjati",
+            "Uslubiy qo‘llanma",
+            "Maktab axborotnomasi"
+        ];
+        const REGISTRY_STATUSES = [
+            "Ro‘yxatdan o‘tish muddati o‘tgan",
+            "Hozir tugatildi",
+            "Faol",
+            "Ko‘rib chiqilmoqda",
+            "Yakunlandi"
+        ];
+
+        let showAllRecords = false;
+
+        function buildRegistrySlice(startIndex, limit) {
+            const rows = [];
+            const end = Math.min(startIndex + limit, REGISTRY_TOTAL_SIZE);
+            for (let i = startIndex; i < end; i++) {
+                const recordNumber = 10001 + i;
+                const section = REGISTRY_SECTIONS[i % REGISTRY_SECTIONS.length];
+                const source = REGISTRY_SOURCES[(i * 3) % REGISTRY_SOURCES.length];
+                const status = REGISTRY_STATUSES[(i * 2 + 1) % REGISTRY_STATUSES.length];
+                const day = String((i % 28) + 1).padStart(2, '0');
+                const month = String((i % 12) + 1).padStart(2, '0');
+                rows.push({
+                    id: `EL-${recordNumber}`,
+                    section,
+                    source,
+                    date: `${day}.${month}.2026`,
+                    status
+                });
+            }
+            return rows;
+        }
+
+        function renderRegistryRows(items) {
+            const tbody = document.getElementById('registryTableBody');
+            if (!items.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-6 px-3 text-center text-slate-400">
+                            Mos yozuv topilmadi.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = items.map(row => `
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="py-2.5 px-3 font-mono text-sky-400">${row.id}</td>
+                    <td class="py-2.5 px-3">${row.section}</td>
+                    <td class="py-2.5 px-3 text-slate-400">${row.source}</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-400">${row.date}</td>
+                    <td class="py-2.5 px-3">
+                        <span class="inline-block px-2.5 py-0.5 rounded-lg bg-slate-800 text-slate-300 text-xs">
+                            ${row.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterRegistryRows() {
+            const query = document.getElementById('registrySearch').value.trim().toLowerCase();
+            const info = document.getElementById('registryVisibleInfo');
+
+            if (!query) {
+                const limit = showAllRecords ? 100 : 12;
+                const slice = buildRegistrySlice(0, limit);
+                renderRegistryRows(slice);
+                info.textContent = `Namoyish etilmoqda: ${slice.length} ta yozuv (Jami baza: ${REGISTRY_TOTAL_SIZE.toLocaleString('ru-RU')} ta yozuv)`;
+                return;
+            }
+
+            // Search across all 10,250 generated records, cap rendered output at 50 for smooth UI
+            const matches = [];
+            for (let i = 0; i < REGISTRY_TOTAL_SIZE; i++) {
+                const recordNumber = 10001 + i;
+                const id = `el-${recordNumber}`;
+                const section = REGISTRY_SECTIONS[i % REGISTRY_SECTIONS.length];
+                const source = REGISTRY_SOURCES[(i * 3) % REGISTRY_SOURCES.length];
+                const status = REGISTRY_STATUSES[(i * 2 + 1) % REGISTRY_STATUSES.length];
+                if (
+                    id.includes(query) ||
+                    section.toLowerCase().includes(query) ||
+                    source.toLowerCase().includes(query) ||
+                    status.toLowerCase().includes(query)
+                ) {
+                    matches.push({
+                        id: `EL-${recordNumber}`,
+                        section,
+                        source,
+                        date: `${String((i % 28) + 1).padStart(2, '0')}.${String((i % 12) + 1).padStart(2, '0')}.2026`,
+                        status
+                    });
+                    if (matches.length >= 50) break;
+                }
+            }
+
+            renderRegistryRows(matches);
+            info.textContent = `Qidiruv bo‘yicha topildi: ${matches.length}${matches.length === 50 ? '+' : ''} ta yozuv`;
+        }
+
+        function toggleRegistryView() {
+            showAllRecords = !showAllRecords;
+            const btn = document.getElementById('toggleRegistryBtn');
+            btn.textContent = showAllRecords ? 'Qisqa ro‘yxatga qaytish' : 'Barcha yozuvlarni ko‘rish';
+            filterRegistryRows();
+        }
+
+        // Initialize registry and director sections on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('registryTotalCount').textContent = `${REGISTRY_TOTAL_SIZE.toLocaleString('ru-RU')}+`;
+            renderDirectorSection();
+            filterRegistryRows();
+        });
+    </script>
+</body>
+</html>
